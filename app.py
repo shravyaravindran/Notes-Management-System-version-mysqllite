@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, session, flash, url_for
-import mysql.connector
+
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_session import Session
 from flask_mail import Mail, Message
@@ -30,6 +30,11 @@ app.config['MAIL_USERNAME'] = 'tanujaannam555@gmail.com'
 app.config['MAIL_PASSWORD'] = 'mrer xfcc vpbr okxv'  # 🔴 replace with real app password (no spaces)
 
 mail = Mail(app)
+import sqlite3
+def get_db_connection():
+    conn = sqlite3.connect("notes.db")
+    conn.row_factory = sqlite3.Row
+    return conn
 
 # Token system
 s = URLSafeTimedSerializer(app.config['SECRET_KEY'])
@@ -37,13 +42,9 @@ s = URLSafeTimedSerializer(app.config['SECRET_KEY'])
 # =========================
 # DB CONNECTION
 # =========================
-def get_db_connection():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root",
-        database="notesdb"
-    )
+import sqlite3
+
+conn = sqlite3.connect("notes.db")
 
 # =========================
 # LOGIN REQUIRED
